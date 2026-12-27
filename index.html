@@ -205,6 +205,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 .t-garden .btn.ghost{color:var(--btnA);border-color:var(--line)}
 .t-garden .cd b,.t-garden .date .d{filter:none}
 
+/* painted classic themes */
+.t-cpaint .ghero{background:var(--card)}
+.t-cpaint .gin{left:17%;right:17%;top:21%;bottom:25%}
+.t-cpaint .ghero .pre{max-width:80%}
+.t-cpaint .sec{padding-top:58px}
+.t-cpaint .sec .sprig{width:min(220px,64%);height:54px;top:12px;transform:translate(-50%,0);background:center/contain no-repeat;padding:0;mix-blend-mode:multiply}
+.t-cpaint .sec .sprig svg{display:none}
+.t-cpaint .sec h3{margin-top:10px}
+.t-champagne.t-cpaint .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/c-champagne-floral.jpg)}
+.t-emerald.t-cpaint .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/c-emerald-floral.jpg);mix-blend-mode:screen}
+.t-midnight.t-cpaint .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/c-midnight-floral.jpg);mix-blend-mode:screen}
+.t-burgundy.t-cpaint .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/c-burgundy-floral.jpg);mix-blend-mode:screen}
+.t-blush.t-cpaint .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/c-blush-floral.jpg)}
+
 </style></head>
 <body><div id="app"></div><div class="toast" id="toast"></div>
 <script>
@@ -277,12 +291,12 @@ const sec=(inner,cls='')=>`<div class="sec ${cls} reveal"><span class="sprig">${
 function invitationHTML(D,opts={}){const L=T[D.lang]||T.en,p=pd(D.date);
  const ia=(D.a||'?').trim()[0]||'?',ib=(D.b||'?').trim()[0]||'?';
  const side1=p?(D.lang==='fr'?WD.fr[p.wd]:WD.en[p.wd]):'',side2=p?(D.lang==='fr'?MON.fr[p.m-1]:MON.en[p.m-1]):'';
- const rec=D.rv||D.rt;const th=THEMES[D.theme]?D.theme:'champagne';const G=th.indexOf('garden')===0,GS=th==='garden'?'':th.slice(6),IMG='https://brightpage789-dot.github.io/invite/img/';let villaDone=false;const villa=()=>{if(!G||villaDone)return'';villaDone=true;return `<img class="gvilla" src="${IMG}g-villa.jpg" alt="" loading="lazy">`};
- let h=`<div class="inv t-${th}${G&&GS?' t-garden':''}${opts.noEnv?'':' sealed'}">${GOLD}${dust()}`;
- if(!opts.noEnv&&G)h+=`<div class="env genv" id="env"><div class="for foil">${esc(L.dear)}</div><div class="who">${esc(D.a)} &amp; ${esc(D.b)}</div><div class="box gbox" role="button" aria-label="${esc(L.tap)}"><img class="gimg" src="${IMG}g${GS}-envelope.jpg" alt=""><div class="glow"></div><div class="seal">${sealSVG(esc(ia)+'&amp;'+esc(ib))}</div></div><div class="tap">${esc(L.tap)}</div></div>`;
+ const rec=D.rv||D.rt;const th=THEMES[D.theme]?D.theme:'champagne';const G=th.indexOf('garden')===0,GS=th==='garden'?'':th.slice(6),IMG='https://brightpage789-dot.github.io/invite/img/';const PF=G?'g'+GS:'c-'+th;let villaDone=false;const villa=()=>{if(!G||villaDone)return'';villaDone=true;return `<img class="gvilla" src="${IMG}g-villa.jpg" alt="" loading="lazy">`};
+ let h=`<div class="inv t-${th}${G&&GS?' t-garden':''}${G?'':' t-cpaint'}${opts.noEnv?'':' sealed'}">${GOLD}${dust()}`;
+ if(!opts.noEnv)h+=`<div class="env genv" id="env"><div class="for foil">${esc(L.dear)}</div><div class="who">${esc(D.a)} &amp; ${esc(D.b)}</div><div class="box gbox" role="button" aria-label="${esc(L.tap)}"><img class="gimg" src="${IMG}${PF}-envelope.jpg" alt=""><div class="glow"></div><div class="seal">${sealSVG(esc(ia)+'&amp;'+esc(ib))}</div></div><div class="tap">${esc(L.tap)}</div></div>`;
  else if(!opts.noEnv)h+=`<div class="env" id="env"><div class="for foil">${esc(L.dear)}</div><div class="who">${esc(D.a)} &amp; ${esc(D.b)}</div><div class="box" role="button" aria-label="${esc(L.tap)}"><div class="back"><div class="liner"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#deco)"/></svg></div></div><div class="paper"><b>${esc(D.a)} &amp; ${esc(D.b)}</b><small>${p?esc(fmtLong(D.date,D.lang)):''}</small></div><div class="pocket"><i class="l"></i><i class="r"></i><i class="b"></i><i class="e"></i></div><div class="flap"><i class="sh"></i><i class="o"></i><i class="l"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#deco)"/></svg></i></div><div class="seal">${sealSVG(esc(ia)+'&amp;'+esc(ib))}</div></div><div class="tap">${esc(L.tap)}</div></div>`;
  h+=`<div class="wrap">
- ${G?`<div class="hero ghero reveal"><img class="garch" src="${IMG}g${GS}-arch.jpg" alt=""><div class="gin"><div class="pre">${esc(D.intro||L.pre)}</div>
+ ${1?`<div class="hero ghero reveal"><img class="garch" src="${IMG}${PF}-arch.jpg" alt=""><div class="gin"><div class="pre">${esc(D.intro||L.pre)}</div>
   <div class="names"><span class="n foil">${esc(D.a)}</span><span class="amp">&amp;</span><span class="n foil">${esc(D.b)}</span></div>
   <div class="intro">${esc(L.inv)}</div>
   ${p?`<div class="date"><div class="side">${esc(side1)}</div><div class="mid"><div class="d foil">${p.d}</div><div class="y">${p.y}</div></div><div class="side">${esc(side2)}</div></div>`:''}
