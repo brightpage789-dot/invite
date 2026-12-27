@@ -140,6 +140,70 @@ button,input,select,textarea{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:999px;font:500 13px J;z-index:50;opacity:0;transition:opacity .3s}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.foil,.dust i,.env .box{animation:none}}
+/* ---------- Watercolour Garden theme ---------- */
+.inv.t-garden{--bg:#f3ede1;--bg2:#e6dcc8;--card:#fbf8f1;--card2:#f6f0e3;--ink:#4a3b30;--soft:#8a7462;--line:rgba(176,138,72,.42);--line2:rgba(176,138,72,.2);
+ --env:#f1e6d1;--env2:#e2d2b4;--env3:#d6c3a0;--seal:#ece2cf;--sealHi:#fffaf0;--sealLo:#a8916e;--sealInk:#7d6849;--btnInk:#3a2b1c;--tex:.09;
+ --g1:#b48a3c;--g2:#7d5c22;--g3:#efd696;
+ --foil:linear-gradient(105deg,#6b4c18 0%,#9a7630 16%,#c6a254 28%,#efd99d 33%,#a5813a 43%,#c8a457 58%,#6e5019 76%,#ad8a42 100%)}
+.genv .gbox{width:min(290px,66vw,calc(58vh*9/16));aspect-ratio:9/16;border-radius:6px;overflow:visible;box-shadow:0 26px 60px rgba(60,20,25,.35),0 6px 14px rgba(60,20,25,.25)}
+.genv .gimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.genv .seal{top:50%;width:92px;height:92px}
+.genv .glow{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);border-radius:50%;opacity:0;z-index:5;pointer-events:none;
+ background:radial-gradient(circle,#fffdf3 0%,#fff1c4 22%,rgba(246,214,130,.75) 42%,rgba(240,200,110,.25) 62%,transparent 72%)}
+.env.genv{transition:none}
+.env.genv.open{opacity:1;visibility:visible;animation:gOut .9s ease 1.45s forwards}
+.genv.open .seal{animation:gSeal .65s ease forwards}
+.genv.open .glow{animation:gGlow 1.9s cubic-bezier(.3,.6,.2,1) .3s forwards}
+.genv.open .gimg{animation:gZoom 1.9s ease .25s forwards}
+.genv.open .tap,.genv.open .for,.genv.open .who{transition:opacity .5s;opacity:0}
+@keyframes gSeal{0%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-50%) scale(1.12) rotate(-6deg);opacity:1}100%{transform:translate(-50%,-50%) scale(.6) rotate(10deg);opacity:0}}
+@keyframes gGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(0)}30%{opacity:1;transform:translate(-50%,-50%) scale(3)}75%{opacity:.9;transform:translate(-50%,-50%) scale(12)}100%{opacity:.6;transform:translate(-50%,-50%) scale(16)}}
+@keyframes gZoom{to{transform:scale(1.1);filter:brightness(1.35) saturate(.9)}}
+@keyframes gOut{to{opacity:0;visibility:hidden}}
+.ghero{padding:0;aspect-ratio:9/16;overflow:hidden;background:#f8f4ea;border-radius:4px;box-shadow:0 22px 50px rgba(90,64,30,.16),0 2px 6px rgba(90,64,30,.1)}
+.ghero:before,.ghero:after{display:none}
+.garch{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.gin{position:absolute;left:20%;right:20%;top:17%;bottom:33%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ghero .pre{font-size:8.5px;letter-spacing:.2em;line-height:1.7;margin:0 auto 2px;color:var(--soft);max-width:62%}
+.ghero .date{width:150%;margin-left:-25%}
+.ghero .names{margin:6px 0 2px}
+.ghero .names .n{font-size:clamp(38px,11.5vw,56px);line-height:1.08;filter:none}
+.ghero .names .amp{font-size:24px;margin:2px 0}
+.ghero .intro{font-size:15px;margin-top:6px}
+.ghero .date{margin-top:12px;transform:scale(.9)}
+.t-garden .sec{padding-top:64px;box-shadow:0 14px 34px rgba(90,64,30,.08)}
+.t-garden .sec .sprig{width:min(250px,72%);height:80px;top:6px;transform:translate(-50%,0);background:url(https://brightpage789-dot.github.io/invite/img/g-floral.jpg) center/contain no-repeat;padding:0;mix-blend-mode:multiply}
+.t-garden .sec .sprig svg{display:none}
+.t-garden .sec h3{margin-top:12px}
+.gvilla{display:block;width:calc(100% + 16px);margin:6px -8px 6px;position:relative;z-index:2;mix-blend-mode:multiply;
+ -webkit-mask:radial-gradient(ellipse 70% 68% at 50% 52%,#000 58%,transparent 100%);mask:radial-gradient(ellipse 70% 68% at 50% 52%,#000 58%,transparent 100%)}
+.t-garden .sec:has(.gvilla){padding-top:30px}
+.t-garden .sec:has(.gvilla) .sprig{display:none}
+
+.t-garden-emerald .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/g-emerald-floral.jpg)}
+.t-garden-navy .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/g-navy-floral.jpg)}
+.t-garden-lilac .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/g-lilac-floral.jpg)}
+.t-garden-sage .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/g-sage-floral.jpg)}
+.t-garden-noir .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/g-noir-floral.jpg)}
+.t-garden-blush .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/g-blush-floral.jpg)}
+.t-garden-terracotta .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/g-terracotta-floral.jpg)}
+.t-garden-dusty .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/g-dusty-floral.jpg)}
+.t-garden-ruby .sec .sprig{background-image:url(https://brightpage789-dot.github.io/invite/img/g-ruby-floral.jpg)}
+
+/* garden colour variants: card matches envelope */
+.inv.t-garden{--foil:linear-gradient(105deg,#4e1420 0%,#7a2335 16%,#b0566a 28%,#dfbbc3 33%,#7a2335 43%,#b0566a 58%,#4e1420 76%,#7a2335 100%);--bg:#ede3da;--bg2:#d9c4b6;--card:#faf7f2;--card2:#f2e8dd;--ink:#452124;--soft:#814749;--line:rgba(122,35,53,0.42);--line2:rgba(122,35,53,0.2);--g1:#b0566a;--btnA:#7a2335;--btnB:#4e1420}
+.inv.t-garden-emerald{--foil:linear-gradient(105deg,#123a2d 0%,#1f5a45 16%,#4f8a72 28%,#b9d0c7 33%,#1f5a45 43%,#4f8a72 58%,#123a2d 76%,#1f5a45 100%);--bg:#e7e6da;--bg2:#ccccb8;--card:#f9f8f2;--card2:#edeade;--ink:#24362b;--soft:#4f6652;--line:rgba(31,90,69,0.42);--line2:rgba(31,90,69,0.2);--g1:#4f8a72;--btnA:#1f5a45;--btnB:#123a2d}
+.inv.t-garden-navy{--foil:linear-gradient(105deg,#142242 0%,#23376a 16%,#5872a8 28%,#bcc7dc 33%,#23376a 43%,#5872a8 58%,#142242 76%,#23376a 100%);--bg:#e7e4dd;--bg2:#ccc7bd;--card:#f9f7f3;--card2:#ede9e0;--ink:#252837;--soft:#515266;--line:rgba(35,55,106,0.42);--line2:rgba(35,55,106,0.2);--g1:#5872a8;--btnA:#23376a;--btnB:#142242}
+.inv.t-garden-lilac{--foil:linear-gradient(105deg,#352543 0%,#574070 16%,#8d74a6 28%,#d1c7db 33%,#574070 43%,#8d74a6 58%,#352543 76%,#574070 100%);--bg:#ebe4dd;--bg2:#d4c8be;--card:#faf7f3;--card2:#f0e9e0;--ink:#372a37;--soft:#6e576a;--line:rgba(87,64,112,0.42);--line2:rgba(87,64,112,0.2);--g1:#8d74a6;--btnA:#574070;--btnB:#352543}
+.inv.t-garden-sage{--foil:linear-gradient(105deg,#3c4a36 0%,#5d6f54 16%,#8fa284 28%,#d2dace 33%,#5d6f54 43%,#8fa284 58%,#3c4a36 76%,#5d6f54 100%);--bg:#ebe7db;--bg2:#d5ceba;--card:#faf8f3;--card2:#f0ebdf;--ink:#3b3e30;--soft:#71715a;--line:rgba(93,111,84,0.42);--line2:rgba(93,111,84,0.2);--g1:#8fa284;--btnA:#5d6f54;--btnB:#3c4a36}
+.inv.t-garden-noir{--foil:linear-gradient(105deg,#6b4c18 0%,#9a7630 16%,#c6a254 28%,#efd99d 33%,#a5813a 43%,#c8a457 58%,#6e5019 76%,#ad8a42 100%);--bg:#e7e2d8;--bg2:#ccc3b2;--card:#f9f6f2;--card2:#ede7dc;--ink:#1a1612;--soft:#4e4239;--line:rgba(165,129,58,0.42);--line2:rgba(165,129,58,0.2);--g1:#4a443d;--btnA:#1d1a17;--btnB:#000000}
+.inv.t-garden-blush{--foil:linear-gradient(105deg,#663638 0%,#94585a 16%,#b97678 28%,#eed7d6 33%,#94585a 43%,#b97678 58%,#663638 76%,#94585a 100%);--bg:#efe7dd;--bg2:#dfcdbd;--card:#fbf8f3;--card2:#f4ebe0;--ink:#5d3c3a;--soft:#9a6c65;--line:rgba(168,102,104,0.42);--line2:rgba(168,102,104,0.2);--g1:#b97678;--btnA:#94585a;--btnB:#663638}
+.inv.t-garden-terracotta{--foil:linear-gradient(105deg,#6a2e1c 0%,#94482e 16%,#c67b5c 28%,#e8cabe 33%,#94482e 43%,#c67b5c 58%,#6a2e1c 76%,#94482e 100%);--bg:#eee5d9;--bg2:#dcc9b5;--card:#fbf7f2;--card2:#f3e9dd;--ink:#542f22;--soft:#905c45;--line:rgba(148,72,46,0.42);--line2:rgba(148,72,46,0.2);--g1:#c67b5c;--btnA:#94482e;--btnB:#6a2e1c}
+.inv.t-garden-dusty{--foil:linear-gradient(105deg,#3d5068 0%,#5f7a96 16%,#94adc4 28%,#d4dee7 33%,#5f7a96 43%,#94adc4 58%,#3d5068 76%,#5f7a96 100%);--bg:#ebe8df;--bg2:#d5d0c4;--card:#faf8f4;--card2:#f0ece2;--ink:#3c424c;--soft:#72777f;--line:rgba(95,122,150,0.42);--line2:rgba(95,122,150,0.2);--g1:#94adc4;--btnA:#5f7a96;--btnB:#3d5068}
+.inv.t-garden-ruby{--foil:linear-gradient(105deg,#5c0a14 0%,#8a1424 16%,#c04656 28%,#e6b5bb 33%,#8a1424 43%,#c04656 58%,#5c0a14 76%,#8a1424 100%);--bg:#eee2d8;--bg2:#dbc2b4;--card:#fbf6f2;--card2:#f2e7dc;--ink:#4d1b1d;--soft:#8a3f40;--line:rgba(138,20,36,0.42);--line2:rgba(138,20,36,0.2);--g1:#c04656;--btnA:#8a1424;--btnB:#5c0a14}
+.t-garden .btn:not(.ghost),.t-garden .seg button.on{background:linear-gradient(180deg,var(--btnA),var(--btnB));color:#fffaf2;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.t-garden .btn.ghost{color:var(--btnA);border-color:var(--line)}
+.t-garden .cd b,.t-garden .date .d{filter:none}
 
 </style></head>
 <body><div id="app"></div><div class="toast" id="toast"></div>
@@ -150,7 +214,7 @@ const T={
  en:{pre:'Together with their families',inv:'invite you to celebrate their wedding',save:'Save the date',until:'Counting down to our day',days:'Days',hrs:'Hours',min:'Min',sec:'Sec',cer:'Ceremony',rec:'Reception',dir:'Directions',cal:'Add to calendar',dress:'Dress code',note:'A note from us',rsvp:'Will you join us?',kindly:'Kindly reply by',yname:'Your name',yes:'Joyfully accept',no:'Regretfully decline',num:'Number of guests',msg:'Message (dietary needs, wishes…)',send:'Send reply on WhatsApp',tap:'Tap to open',dear:'You are invited',days0:'Today is the day!',made:'Digital invitation by BrightPage',weds:'Wedding of',coming:'will attend',notcoming:'cannot attend',guests:'Guests',from:'From',hi:'Hi',rsvpw:'RSVP for the wedding of',fill:'Please enter your name',gcal:'Google Calendar',ics:'Phone calendar'},
  fr:{pre:'Avec leurs familles',inv:'ont la joie de vous inviter à leur mariage',save:'Réservez la date',until:'Compte à rebours',days:'Jours',hrs:'Heures',min:'Min',sec:'Sec',cer:'Cérémonie',rec:'Réception',dir:'Itinéraire',cal:'Ajouter au calendrier',dress:'Tenue',note:'Un mot de notre part',rsvp:'Serez-vous des nôtres ?',kindly:'Merci de répondre avant le',yname:'Votre nom',yes:'Avec joie, je serai là',no:'Je ne pourrai pas venir',num:'Nombre d\'invités',msg:'Message (régime alimentaire, vœux…)',send:'Répondre sur WhatsApp',tap:'Touchez pour ouvrir',dear:'Vous êtes invités',days0:'C\'est le grand jour !',made:'Invitation numérique par BrightPage',weds:'Mariage de',coming:'sera présent(e)',notcoming:'ne pourra pas venir',guests:'Invités',from:'De',hi:'Bonjour',rsvpw:'Réponse pour le mariage de',fill:'Veuillez entrer votre nom',gcal:'Google Agenda',ics:'Calendrier du téléphone'}
 };
-const THEMES={champagne:['Champagne','#f6efe3','#c9a24e'],emerald:['Emerald','#0d2a22','#d1ae62'],midnight:['Midnight','#0c1222','#d1ae62'],burgundy:['Burgundy','#360b16','#d1ae62'],blush:['Blush','#f5e6e1','#c98b7d']};
+const THEMES={champagne:['Champagne','#f6efe3','#c9a24e'],emerald:['Emerald','#0d2a22','#d1ae62'],midnight:['Midnight','#0c1222','#d1ae62'],burgundy:['Burgundy','#360b16','#d1ae62'],blush:['Blush','#f5e6e1','#c98b7d'],garden:['Garden Rose','#f3ede1','#6e1f2b'],'garden-emerald':['Garden Ivory','#f3ede1','#1c4a3a'],'garden-navy':['Garden Blue','#f3ede1','#1c2a4a'],'garden-lilac':['Garden Lilac','#f3ede1','#463250'],'garden-sage':['Garden Peach','#f3ede1','#607058'],'garden-noir':['Garden Noir','#f3ede1','#161416'],'garden-blush':['Garden Blush','#f3ede1','#b2807e'],'garden-terracotta':['Garden Terracotta','#f3ede1','#944a34'],'garden-dusty':['Garden Dusty Blue','#f3ede1','#688098'],'garden-ruby':['Garden Ruby','#f3ede1','#80101e']};
 const SAMPLE={a:'Priya',b:'Dev',lang:'en',theme:'champagne',intro:'',date:'2027-06-12',ct:'15:00',cv:'Saint-Louis Cathedral',ca:'Port Louis, Mauritius',rt:'18:30',rv:'Le Château de Bel Ombre',ra:'Bel Ombre, Mauritius',dress:'Black tie · gold and ivory welcome',note:'Your presence is the greatest gift. We can’t wait to celebrate with you.',rsvp:'2027-05-15',wa:'23050000000',max:'4'};
 const MON={en:['January','February','March','April','May','June','July','August','September','October','November','December'],fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']};
 const WD={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],fr:['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi']};
@@ -213,20 +277,25 @@ const sec=(inner,cls='')=>`<div class="sec ${cls} reveal"><span class="sprig">${
 function invitationHTML(D,opts={}){const L=T[D.lang]||T.en,p=pd(D.date);
  const ia=(D.a||'?').trim()[0]||'?',ib=(D.b||'?').trim()[0]||'?';
  const side1=p?(D.lang==='fr'?WD.fr[p.wd]:WD.en[p.wd]):'',side2=p?(D.lang==='fr'?MON.fr[p.m-1]:MON.en[p.m-1]):'';
- const rec=D.rv||D.rt;const th=THEMES[D.theme]?D.theme:'champagne';
- let h=`<div class="inv t-${th}${opts.noEnv?'':' sealed'}">${GOLD}${dust()}`;
- if(!opts.noEnv)h+=`<div class="env" id="env"><div class="for foil">${esc(L.dear)}</div><div class="who">${esc(D.a)} &amp; ${esc(D.b)}</div><div class="box" role="button" aria-label="${esc(L.tap)}"><div class="back"><div class="liner"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#deco)"/></svg></div></div><div class="paper"><b>${esc(D.a)} &amp; ${esc(D.b)}</b><small>${p?esc(fmtLong(D.date,D.lang)):''}</small></div><div class="pocket"><i class="l"></i><i class="r"></i><i class="b"></i><i class="e"></i></div><div class="flap"><i class="sh"></i><i class="o"></i><i class="l"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#deco)"/></svg></i></div><div class="seal">${sealSVG(esc(ia)+'&amp;'+esc(ib))}</div></div><div class="tap">${esc(L.tap)}</div></div>`;
+ const rec=D.rv||D.rt;const th=THEMES[D.theme]?D.theme:'champagne';const G=th.indexOf('garden')===0,GS=th==='garden'?'':th.slice(6),IMG='https://brightpage789-dot.github.io/invite/img/';let villaDone=false;const villa=()=>{if(!G||villaDone)return'';villaDone=true;return `<img class="gvilla" src="${IMG}g-villa.jpg" alt="" loading="lazy">`};
+ let h=`<div class="inv t-${th}${G&&GS?' t-garden':''}${opts.noEnv?'':' sealed'}">${GOLD}${dust()}`;
+ if(!opts.noEnv&&G)h+=`<div class="env genv" id="env"><div class="for foil">${esc(L.dear)}</div><div class="who">${esc(D.a)} &amp; ${esc(D.b)}</div><div class="box gbox" role="button" aria-label="${esc(L.tap)}"><img class="gimg" src="${IMG}g${GS}-envelope.jpg" alt=""><div class="glow"></div><div class="seal">${sealSVG(esc(ia)+'&amp;'+esc(ib))}</div></div><div class="tap">${esc(L.tap)}</div></div>`;
+ else if(!opts.noEnv)h+=`<div class="env" id="env"><div class="for foil">${esc(L.dear)}</div><div class="who">${esc(D.a)} &amp; ${esc(D.b)}</div><div class="box" role="button" aria-label="${esc(L.tap)}"><div class="back"><div class="liner"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#deco)"/></svg></div></div><div class="paper"><b>${esc(D.a)} &amp; ${esc(D.b)}</b><small>${p?esc(fmtLong(D.date,D.lang)):''}</small></div><div class="pocket"><i class="l"></i><i class="r"></i><i class="b"></i><i class="e"></i></div><div class="flap"><i class="sh"></i><i class="o"></i><i class="l"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#deco)"/></svg></i></div><div class="seal">${sealSVG(esc(ia)+'&amp;'+esc(ib))}</div></div><div class="tap">${esc(L.tap)}</div></div>`;
  h+=`<div class="wrap">
- <div class="hero reveal"><span class="frame">${FRAME}</span><span class="orn a">${ORN}</span><span class="orn b">${ORN}</span><span class="orn c">${ORN}</span><span class="orn d">${ORN}</span>
+ ${G?`<div class="hero ghero reveal"><img class="garch" src="${IMG}g${GS}-arch.jpg" alt=""><div class="gin"><div class="pre">${esc(D.intro||L.pre)}</div>
+  <div class="names"><span class="n foil">${esc(D.a)}</span><span class="amp">&amp;</span><span class="n foil">${esc(D.b)}</span></div>
+  <div class="intro">${esc(L.inv)}</div>
+  ${p?`<div class="date"><div class="side">${esc(side1)}</div><div class="mid"><div class="d foil">${p.d}</div><div class="y">${p.y}</div></div><div class="side">${esc(side2)}</div></div>`:''}
+  </div></div>`:`<div class="hero reveal"><span class="frame">${FRAME}</span><span class="orn a">${ORN}</span><span class="orn b">${ORN}</span><span class="orn c">${ORN}</span><span class="orn d">${ORN}</span>
   <div class="crest">${CREST}<b class="foil">${esc(ia)}${esc(ib)}</b></div>
   <div class="pre">${esc(D.intro||L.pre)}</div>
   <div class="names"><span class="n foil">${esc(D.a)}</span><span class="amp">&amp;</span><span class="n foil">${esc(D.b)}</span></div>
   <div class="intro">${esc(L.inv)}</div>
   ${p?`<div class="date"><div class="side">${esc(side1)}</div><div class="mid"><div class="d foil">${p.d}</div><div class="y">${p.y}</div></div><div class="side">${esc(side2)}</div></div>`:''}
-  ${DIV}</div>
+  ${DIV}</div>`}
  <div class="cdw reveal"><div class="cdl">${esc(L.until)}</div><div class="cd" id="cd"><div><b class="foil" id="cdD">0</b><span>${L.days}</span></div><div><b class="foil" id="cdH">0</b><span>${L.hrs}</span></div><div><b class="foil" id="cdM">0</b><span>${L.min}</span></div><div><b class="foil" id="cdS">0</b><span>${L.sec}</span></div></div></div>
- ${D.cv||D.ct?sec(`<h3 class="foil">${L.cer}</h3><div class="tm">${esc(fmtLong(D.date,D.lang))}${D.ct?' · '+esc(fmtTime(D.ct,D.lang)):''}</div>${D.cv?`<div class="pl">${esc(D.cv)}</div>`:''}${D.ca?`<div class="ad">${esc(D.ca)}</div>`:''}${D.cv||D.ca?`<a class="btn" target="_blank" rel="noopener" href="${maps(D.cv,D.ca)}">${L.dir}</a>`:''}`):''}
- ${rec?sec(`<h3 class="foil">${L.rec}</h3>${D.rt?`<div class="tm">${esc(fmtTime(D.rt,D.lang))}</div>`:''}${D.rv?`<div class="pl">${esc(D.rv)}</div>`:''}${D.ra?`<div class="ad">${esc(D.ra)}</div>`:''}${D.rv||D.ra?`<a class="btn" target="_blank" rel="noopener" href="${maps(D.rv,D.ra)}">${L.dir}</a>`:''}`):''}
+ ${D.cv||D.ct?sec(`${villa()}<h3 class="foil">${L.cer}</h3><div class="tm">${esc(fmtLong(D.date,D.lang))}${D.ct?' · '+esc(fmtTime(D.ct,D.lang)):''}</div>${D.cv?`<div class="pl">${esc(D.cv)}</div>`:''}${D.ca?`<div class="ad">${esc(D.ca)}</div>`:''}${D.cv||D.ca?`<a class="btn" target="_blank" rel="noopener" href="${maps(D.cv,D.ca)}">${L.dir}</a>`:''}`):''}
+ ${rec?sec(`${villa()}<h3 class="foil">${L.rec}</h3>${D.rt?`<div class="tm">${esc(fmtTime(D.rt,D.lang))}</div>`:''}${D.rv?`<div class="pl">${esc(D.rv)}</div>`:''}${D.ra?`<div class="ad">${esc(D.ra)}</div>`:''}${D.rv||D.ra?`<a class="btn" target="_blank" rel="noopener" href="${maps(D.rv,D.ra)}">${L.dir}</a>`:''}`):''}
  ${p?sec(`<h3 class="foil">${L.cal}</h3><div class="row"><button class="btn ghost" data-act="ics">${L.ics}</button><a class="btn ghost" target="_blank" rel="noopener" href="${gcal(D)}">${L.gcal}</a></div>`):''}
  ${D.dress?sec(`<h3 class="foil">${L.dress}</h3><p>${esc(D.dress)}</p>`):''}
  ${D.note?sec(`<h3 class="foil">${L.note}</h3><p>${esc(D.note)}</p>`):''}
