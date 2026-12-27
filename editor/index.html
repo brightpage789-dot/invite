@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrightPage Wedding Invitation Editor</title><meta name="theme-color" content="#0B0A08"><meta name="robots" content="noindex">
+<style>*{box-sizing:border-box;margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(90% 70% at 50% 30%,#2a2013,#0B0A08);color:#F3EDE2;font-family:Georgia,serif}
+.b{width:100%;max-width:380px;text-align:center}.l{font:12px system-ui,sans-serif;letter-spacing:.38em;color:#D4AF63;text-transform:uppercase}
+h1{font-weight:400;font-size:34px;line-height:1.15;margin:14px 0 10px}p{font:15px/1.5 system-ui,sans-serif;color:#cfc5b4;margin-bottom:22px}
+input{width:100%;font:18px system-ui,sans-serif;letter-spacing:.1em;text-align:center;text-transform:uppercase;padding:14px;border:1px solid #D4AF63;border-radius:10px;background:transparent;color:inherit;outline:none}
+button{margin-top:12px;width:100%;min-height:50px;border:0;border-radius:999px;font:600 14px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1a140c;background:linear-gradient(135deg,#F2D99A,#D4AF63 55%,#9A7330);cursor:pointer}
+.e{min-height:22px;margin-top:10px;font:14px system-ui,sans-serif;color:#e08a7a}</style></head>
+<body><div class="b" id="g"><div class="l">BrightPage</div><h1>Wedding Invitation Editor</h1><p>Enter the access code from your BrightPage purchase. You only need to do this once on this device.</p>
+<form id="f"><input id="c" placeholder="Access code" autocomplete="off" autocapitalize="characters" required><button>Unlock editor</button></form><div class="e" id="e"></div></div>
+<script>
+const K='bp-editor-code';
+const n=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function open_(code,quiet){try{
+ const buf=new Uint8Array(await (await fetch('editor.bin',{cache:'no-cache'})).arrayBuffer());
+ const salt=buf.slice(0,16),iv=buf.slice(16,28),ct=buf.slice(28);
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(n(code)),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct));
+ try{localStorage.setItem(K,n(code))}catch(e){}
+ document.open();document.write(html);document.close();return true
+}catch(e){if(!quiet)document.getElementById('e').textContent='That code is not right. Please check it and try again.';try{localStorage.removeItem(K)}catch(x){}return false}}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('e').textContent='Unlocking…';open_(document.getElementById('c').value)};
+try{const s=localStorage.getItem(K);if(s)open_(s,true)}catch(e){}
+</script></body></html>
